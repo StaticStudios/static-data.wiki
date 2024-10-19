@@ -1,5 +1,9 @@
 # How the library works
 
+## Core concepts
+- Address
+- Top level table
+
 ## Metadata
 This library makes heavy use of reflection. In order to achieve high performance, utilizing metadata about various data objects is critical. Metadata can be thought of as a tree-like structure. The root metadata object is of the type `UniqueDataMetadata`. This holds information about a specific type of `UniqueData`. From there, each `SharedValue` and `SharedCollection` of the specific `UniqueData` type has its own metadata.
 
@@ -26,6 +30,4 @@ class A extands UniqueData {
 
 Any values defined in class B and C will reside in the top level table (`public.c`), whereas values in class A will reside in `public.a`. If an `@Table` annotation is missing, we reuse the child class's table.
 
-## Core concepts
-- Address
-- Top level table
+## Messaging integration

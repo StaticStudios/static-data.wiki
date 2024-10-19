@@ -1,0 +1,3 @@
+`ForeignPersistentValue`s (FPVs) are very similar to `PersistentValue`s (PVs) but they can reference values in completely arbitrary tables. Their table can differ from the value from the `@Table` annotation on the data class.
+
+In order to achieve this, a bit more information much be explicitly provided in order to reference a foreign value. (PVs require the same information however more information about PVs can be inferred compared to FPVs) You must provide the name of the foreign table (you should include the schema as well, e.g. `foreign.table`), the name of the foreign column, and finally the name of the foreign linking column. The foreign linking column is a column in the foreign table which will have the same id as the current `UniqueData` object.

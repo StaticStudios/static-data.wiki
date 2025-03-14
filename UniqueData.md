@@ -1,5 +1,7 @@
 Every data object will need to extend `UniqueData`. `UniqueData` objects have a unique id (a UUID). This must be the primary id column in the table. Since the id is generated on the application level, UUID v4 is used to prevent duplicate ids.
 
+A class which extends `UniqueData` should not have members such as `int`, `List<?>`, or other traditional types. Members should only be `PersistentValue`s, `CachedValue`s, `Reference`s and/or `PersistentCollection`s. Only one instance of the object will exist on any application (using the id for uniqueness), but keep in mind that if there are multiple application instances running, each one of them will contain an instance of the object. When using wrappers such as `PersistentValue`, not only is the database kept in sync, but all other application instances as well. This may be violated when using extreme caution. 
+
 
 # Creating/inserting data
 ### Constructor signature
